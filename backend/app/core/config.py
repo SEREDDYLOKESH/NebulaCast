@@ -9,7 +9,22 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: str = "development"
+    
+    # CORS
     CORS_ORIGINS: Union[List[str], str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    # Database
+    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/nebulacast"
+
+    # Security / JWT
+    JWT_SECRET: str = "supersecretkey_nebulacast_capstone_review2_change_in_prod"
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 120
+
+    # Video Storage
+    STORAGE_PATH: str = "storage/videos"
+    MAX_FILE_SIZE_MB: int = 100
+    ALLOWED_EXTENSIONS: List[str] = [".mp4", ".webm", ".mov"]
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
